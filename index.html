@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversor de letras bonitas (Unicode)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 42rem; padding: 0 1rem; }
+  input { width: 100%; font-size: 1.1rem; padding: .6rem; box-sizing: border-box; }
+  .row { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid #ddd; }
+  .label { color: #555; font-size: .85rem; }
+  button { cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Conversor de letras bonitas</h1>
+<p>Escribe tu texto, elige un estilo y cópialo. Son caracteres Unicode, no fuentes: no se instala nada.</p>
+<input id="texto" type="text" placeholder="Escribe tu nombre o título" value="Sofía">
+<div id="resultados"></div>
+<script src="converter.js"></script>
+<script>
+  const input = document.getElementById("texto");
+  const box = document.getElementById("resultados");
+  function render() {
+    box.innerHTML = "";
+    for (const r of window.LetrasBonitas.convertAll(input.value)) {
+      const row = document.createElement("div");
+      row.className = "row";
+      const left = document.createElement("div");
+      left.innerHTML = '<div class="label"></div><div class="value"></div>';
+      left.querySelector(".label").textContent = r.label;
+      left.querySelector(".value").textContent = r.text;
+      const btn = document.createElement("button");
+      btn.textContent = "Copiar";
+      btn.onclick = () => navigator.clipboard.writeText(r.text);
+      row.append(left, btn);
+      box.append(row);
+    }
+  }
+  input.addEventListener("input", render);
+  render();
+</script>
+</body>
+</html>
